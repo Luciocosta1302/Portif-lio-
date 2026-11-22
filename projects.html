@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All projects — Lúcio Costa</title>
+  <meta name="description" content="All of Lúcio Costa's projects: websites, e-commerce, AI agents and academic work." />
+  <meta property="og:title" content="All projects — Lúcio Costa" />
+  <meta property="og:description" content="AI-powered web products, from online stores to smart agents." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://luciocosta1302.github.io/Portif-lio-/projects.html" />
+  <meta property="og:image" content="https://luciocosta1302.github.io/Portif-lio-/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#08090c" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261122-1" />
+</head>
+<body>
+  <a class="skip" href="#topo">Skip to content</a>
+  <div class="sky" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <div class="space" id="space"></div>
+    <div class="veil"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="top">
+    <div class="hud-bar mono" aria-hidden="true">
+      <span><i>LOCAL::</i><b class="js-clock">--:--</b> BRT</span>
+      <span><i>STATUS::</i><b>OPEN TO INTERNSHIPS</b></span>
+      <span class="hide-sm"><i>BASE::</i><b>MARABÁ · BRAZIL</b></span>
+      <span class="hide-sm"><i>FOCUS::</i><b>WEB + AI</b></span>
+    </div>
+    <div class="top-row">
+      <a href="en.html" class="brand" translate="no" aria-label="Lúcio Costa, home"><span>L</span><span>C</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="en.html#trabalhos" data-roll="Work">Work</a>
+        <a href="en.html#sobre" data-roll="About">About</a>
+        <a href="en.html#experiencia" data-roll="Experience">Experience</a>
+        <a href="en.html#certificados" data-roll="Certificates">Certificates</a>
+        <a href="en.html#contato" data-roll="Contact">Contact</a>
+        <a href="projetos.html" hreflang="pt-BR" lang="pt-BR" data-roll="Português">Português</a>
+      </nav>
+      <a class="cta-pill" href="assets/resume-lucio-costa.pdf" download>Resume ↓</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="hud-foot mono" aria-hidden="true">
+    <span>GMT-3 MARABÁ <b class="js-clock">--:--</b></span>
+    <span><b id="cx">0000</b> X <b id="cy">0000</b> Y</span>
+    <span>DEPTH <b id="depth">000</b>%</span>
+  </div>
+
+  <main id="topo">
+    <section class="wrap page-head">
+      <a class="back mono" href="en.html#trabalhos">← Back to home</a>
+      <h1 class="page-title" data-scramble>All projects</h1>
+      <p class="page-intro">Websites, e-commerce, AI agents and academic projects. Click an image to open the site or the code.</p>
+    </section>
+
+    <section class="wrap section">
+      <div class="label"><h2 data-scramble>Selected work</h2><span class="mono count" id="work-count"></span></div>
+      <div class="work" id="work"></div>
+
+      <div class="label sub"><h2 data-scramble>Other projects</h2><span class="mono count" id="other-count"></span></div>
+      <ul class="rows" id="other"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer mono">
+    <span>© <span id="year"></span> Lúcio Henrique Ribeiro Costa</span>
+    <span>Background images: NASA, ESA / Hubble</span>
+    <button class="motion-toggle" type="button" aria-pressed="false">Pause background animation</button>
+    <a href="#topo">Back to top ↑</a>
+  </footer>
+
+  <div class="cursor mono" aria-hidden="true">View project ↗</div>
+
+  <script src="icons.js?v=20261122-1"></script>
+  <script src="data-en.js?v=20261122-1"></script>
+  <script src="script.js?v=20261122-1"></script>
+</body>
+</html>

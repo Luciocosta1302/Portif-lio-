@@ -175,27 +175,39 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pad = (n) => String(n).padStart(2, "0");
 const ext = 'target="_blank" rel="noopener"';
+const EN = document.documentElement.lang.startsWith("en");
+const T = EN ? {
+  site: "Website", code: "Code", preview: "Preview of", soon: "Coming soon", seeSite: "View site ↗", seeCode: "View code ↗",
+  cred: "Credential", inProgress: "In progress", done: "Completed", slot: "Reserved for a new certificate",
+  copied: "Copied ✓", select: "Select the e-mail", copy: "Copy", resume: "Resume background animation", pause: "Pause background animation",
+  stops: ["Home", "Work", "About", "Experience", "Certificates", "Contact"],
+} : {
+  site: "Site", code: "Código", preview: "Prévia do projeto", soon: "Em breve", seeSite: "Ver site ↗", seeCode: "Ver código ↗",
+  cred: "Credencial", inProgress: "Em curso", done: "Concluído", slot: "Espaço reservado para um novo certificado",
+  copied: "Copiado ✓", select: "Selecione o e-mail", copy: "Copiar", resume: "Retomar animação do fundo", pause: "Pausar animação do fundo",
+  stops: ["Início", "Trabalhos", "Sobre", "Experiência", "Certificados", "Contato"],
+};
 // miniatura em dois tamanhos: o navegador escolhe pela largura da tela
 const srcsetOf = (src) => `${src.replace(".webp", "-600.webp")} 600w, ${src} 1200w`;
 
 /* ---------- Trabalhos ---------- */
 const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
 const linksOf = (p) => [
-  p.live && `<a href="${esc(p.live)}" ${ext}>Site ↗</a>`,
-  p.code && `<a href="${esc(p.code)}" ${ext}>Código ↗</a>`,
+  p.live && `<a href="${esc(p.live)}" ${ext}>${T.site} ↗</a>`,
+  p.code && `<a href="${esc(p.code)}" ${ext}>${T.code} ↗</a>`,
 ].filter(Boolean).join("");
 
 /* Grade completa (página Todos os projetos) */
 fill("#work-count", `(${pad(WORK.length)})`);
 fill("#work", WORK.map((p, i) => {
   const href = p.live || p.code;
-  const thumb = `<img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 680px) 92vw, 600px" alt="Prévia do projeto ${esc(p.title)}" loading="lazy" width="1200" height="750" />
-    ${!href ? `<span class="badge mono">Em breve</span>` : ""}
+  const thumb = `<img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 680px) 92vw, 600px" alt="${T.preview} ${esc(p.title)}" loading="lazy" width="1200" height="750" />
+    ${!href ? `<span class="badge mono">${T.soon}</span>` : ""}
     ${p.chip ? `<span class="chip mono">${esc(p.chip)}</span>` : ""}`;
   const links = linksOf(p);
   return `
   <article class="project reveal">
-    ${href ? `<a class="thumb" href="${esc(href)}" ${ext} data-cursor="${p.live ? "Ver site ↗" : "Ver código ↗"}">${thumb}</a>`
+    ${href ? `<a class="thumb" href="${esc(href)}" ${ext} data-cursor="${p.live ? T.seeSite : T.seeCode}">${thumb}</a>`
            : `<div class="thumb">${thumb}</div>`}
     <span class="p-index mono">N°${pad(i + 1)} / ${pad(WORK.length)}</span>
     <div class="p-head"><h3 data-scramble translate="no">${esc(p.title)}</h3><span class="mono">${esc(p.year)}</span></div>
@@ -229,12 +241,12 @@ fill("#other", OTHER.map((p) => `
   const cardsEl = $("#sc-cards");
   cardsEl.innerHTML = WORK.map((p, i) => {
     const href = p.live || p.code;
-    const open = href ? `a href="${esc(href)}" ${ext} data-cursor="${p.live ? "Ver site ↗" : "Ver código ↗"}"` : "div";
+    const open = href ? `a href="${esc(href)}" ${ext} data-cursor="${p.live ? T.seeSite : T.seeCode}"` : "div";
     const close = href ? "a" : "div";
     return `<${open} class="sc-card" data-i="${i}" aria-label="${esc(p.title)}">
-      <img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 700px) 86vw, 880px" alt="Prévia do projeto ${esc(p.title)}" width="1200" height="750" loading="lazy" />
+      <img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 700px) 86vw, 880px" alt="${T.preview} ${esc(p.title)}" width="1200" height="750" loading="lazy" />
       ${p.chip ? `<span class="chip mono">${esc(p.chip)}</span>` : ""}
-      ${!href ? `<span class="badge mono">Em breve</span>` : ""}
+      ${!href ? `<span class="badge mono">${T.soon}</span>` : ""}
     </${close}>`;
   }).join("");
   const cards = $$(".sc-card", cardsEl);
@@ -353,12 +365,12 @@ function renderCerts(tab) {
     <li><div class="row" style="animation-delay:${i * 60}ms">
       <span>${esc(c.title)}</span>
       <span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span>
-      <span class="mono">${c.url ? `<a href="${esc(c.url)}" ${ext}>Credencial ↗</a>` : tab === "progress" ? "Em curso" : "Concluído"}</span>
+      <span class="mono">${c.url ? `<a href="${esc(c.url)}" ${ext}>${T.cred} ↗</a>` : tab === "progress" ? T.inProgress : T.done}</span>
     </div></li>`);
   const slots = Math.max(tab === "soon" ? 3 : 0, 0);
   for (let i = 0; i < slots; i++) {
     rows.push(`<li class="empty"><div class="row" style="animation-delay:${i * 60}ms">
-      <span>Espaço reservado para um novo certificado</span><span>—</span><span class="mono">Em breve</span></div></li>`);
+      <span>${T.slot}</span><span>—</span><span class="mono">${T.soon}</span></div></li>`);
   }
   fill("#certs", rows.join(""));
 }
@@ -385,9 +397,9 @@ addEventListener("pointermove", (e) => {
 
 /* ---------- Copiar e-mail ---------- */
 $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado ✓"; }
-  catch { b.textContent = "Selecione o e-mail"; }
-  setTimeout(() => (b.textContent = "Copiar"), 1800);
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = T.copied; }
+  catch { b.textContent = T.select; }
+  setTimeout(() => (b.textContent = T.copy), 1800);
 }));
 
 /* ---------- Relógio local (Marabá = America/Belem) ---------- */
@@ -482,7 +494,7 @@ fill("#year", new Date().getFullYear());
   if (!btns.length) return;
   const set = (on) => {
     document.documentElement.classList.toggle("bg-paused", on);
-    btns.forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? "Retomar animação do fundo" : "Pausar animação do fundo"; });
+    btns.forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? T.resume : T.pause; });
   };
   let saved = false;
   try { saved = localStorage.getItem("bg-paused") === "1"; } catch (e) {}
@@ -521,8 +533,8 @@ fill("#year", new Date().getFullYear());
 (() => {
   const alt = $("#altimeter");
   if (!alt) return;
-  const stops = [["inicio", "Início"], ["trabalhos", "Trabalhos"], ["sobre", "Sobre"], ["experiencia", "Experiência"], ["certificados", "Certificados"], ["contato", "Contato"]]
-    .map(([id, name]) => ({ id, name, el: document.getElementById(id) })).filter((s) => s.el);
+  const stops = ["inicio", "trabalhos", "sobre", "experiencia", "certificados", "contato"]
+    .map((id, k) => ({ id, name: T.stops[k], el: document.getElementById(id) })).filter((s) => s.el);
   alt.innerHTML = `<span class="alt-line"></span><span class="alt-fill"></span><span class="alt-mark"></span>` +
     stops.map((s) => `<a class="alt-stop" href="#${s.id}"><span>${s.name}</span></a>`).join("") +
     `<span class="alt-depth">000%</span>`;
