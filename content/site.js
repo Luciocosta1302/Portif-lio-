@@ -14,7 +14,7 @@ const SITE = {
   // Google Search Console: cole aqui só o código do atributo content da tag
   // <meta name="google-site-verification" content="ESTE-CÓDIGO" />
   // e rode o gerador. Deixe "" enquanto não tiver o código.
-  googleSiteVerification: "",
+  googleSiteVerification: "eXrxrTQhZHLIQT6fTWXuuj-_0hZThDWf1Wcb2G3pwr4",
 
   email: "luciohrcosta@gmail.com",
 
