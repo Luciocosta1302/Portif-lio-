@@ -4,6 +4,10 @@
    da NASA ficam em profundidades diferentes e passam por ela.
    Tudo fica atrás de um véu escuro para não roubar a atenção.
    ========================================================= */
+/* pasta onde está este script (a raiz do site), para as páginas em subpastas
+   (projetos/, artigos/...) acharem as imagens do fundo */
+const BASE = (document.currentScript && document.currentScript.src || "").replace(/script\.js(\?.*)?$/, "");
+
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.getElementById("stars");
@@ -84,7 +88,7 @@
       const el = els[i];
       const rel = o.zAbs - cam;
       const far = o.far || 2600;
-      if (!el.src && rel < far + 1500) el.src = `assets/space/${el.dataset.name}${mobile ? "-m" : ""}.webp`; // carrega um pouco antes de aparecer
+      if (!el.src && rel < far + 1500) el.src = `${BASE}assets/space/${el.dataset.name}${mobile ? "-m" : ""}.webp`; // carrega um pouco antes de aparecer
       let op = 0, t = last[i].t;
       // some antes de ficar enorme: nada cresce mais que 2,6x perto do texto
       if (rel > 220 && rel < far && el.naturalWidth) {
@@ -170,49 +174,27 @@
 })();
 
 /* ---------- Helpers ---------- */
+/* esc, pad, textos e o HTML das listas ficam em render.js
+   (o mesmo arquivo que o gerador tools/build.mjs usa) */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pad = (n) => String(n).padStart(2, "0");
-const ext = 'target="_blank" rel="noopener"';
-// miniatura em dois tamanhos: o navegador escolhe pela largura da tela
-const srcsetOf = (src) => `${src.replace(".webp", "-600.webp")} 600w, ${src} 1200w`;
+const { esc, pad } = R;
+const EN = document.documentElement.lang.startsWith("en");
+const V = R.make(EN ? "en" : "pt");
+const T = V.T;
+const linksOf = V.linksOf;
+const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
 
 /* ---------- Trabalhos ---------- */
-const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; return el; };
-const linksOf = (p) => [
-  p.live && `<a href="${esc(p.live)}" ${ext}>Site ↗</a>`,
-  p.code && `<a href="${esc(p.code)}" ${ext}>Código ↗</a>`,
-].filter(Boolean).join("");
-
 /* Grade completa (página Todos os projetos) */
-fill("#work-count", `(${pad(WORK.length)})`);
-fill("#work", WORK.map((p, i) => {
-  const href = p.live || p.code;
-  const thumb = `<img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 680px) 92vw, 600px" alt="Prévia do projeto ${esc(p.title)}" loading="lazy" width="1200" height="750" />
-    ${!href ? `<span class="badge mono">Em breve</span>` : ""}
-    ${p.chip ? `<span class="chip mono">${esc(p.chip)}</span>` : ""}`;
-  const links = linksOf(p);
-  return `
-  <article class="project reveal">
-    ${href ? `<a class="thumb" href="${esc(href)}" ${ext} data-cursor="${p.live ? "Ver site ↗" : "Ver código ↗"}">${thumb}</a>`
-           : `<div class="thumb">${thumb}</div>`}
-    <span class="p-index mono">N°${pad(i + 1)} / ${pad(WORK.length)}</span>
-    <div class="p-head"><h3 data-scramble translate="no">${esc(p.title)}</h3><span class="mono">${esc(p.year)}</span></div>
-    <p class="p-role">${esc(p.role)}</p>
-    <p class="p-desc">${esc(p.desc)}</p>
-    <div class="p-foot">
-      <span class="p-tags mono">${p.tags.map(esc).join(" · ")}</span>
-      ${links ? `<span class="p-links mono">${links}</span>` : ""}
-    </div>
-  </article>`;
-}).join(""));
-
-fill("#other-count", `(${pad(OTHER.length)})`);
-fill("#other", OTHER.map((p) => `
-  <li class="reveal"><div class="row">
-    <span>${esc(p.title)}</span><span>${esc(p.desc)}</span><span class="mono">${esc(p.stack)}</span><span class="mono">${esc(p.year)}</span>
-  </div></li>`).join(""));
+if ($("#work")) {
+  fill("#work-count", `(${pad(WORK.length)})`);
+  fill("#work", V.work(WORK));
+}
+if ($("#other")) {
+  fill("#other-count", `(${pad(OTHER.length)})`);
+  fill("#other", V.other(OTHER));
+}
 
 
 /* =========================================================
@@ -227,19 +209,10 @@ fill("#other", OTHER.map((p) => `
   const n = WORK.length;
   track.style.setProperty("--n", n);
   const cardsEl = $("#sc-cards");
-  cardsEl.innerHTML = WORK.map((p, i) => {
-    const href = p.live || p.code;
-    const open = href ? `a href="${esc(href)}" ${ext} data-cursor="${p.live ? "Ver site ↗" : "Ver código ↗"}"` : "div";
-    const close = href ? "a" : "div";
-    return `<${open} class="sc-card" data-i="${i}" aria-label="${esc(p.title)}">
-      <img src="${esc(p.image)}" srcset="${esc(srcsetOf(p.image))}" sizes="(max-width: 700px) 86vw, 880px" alt="Prévia do projeto ${esc(p.title)}" width="1200" height="750" loading="lazy" />
-      ${p.chip ? `<span class="chip mono">${esc(p.chip)}</span>` : ""}
-      ${!href ? `<span class="badge mono">Em breve</span>` : ""}
-    </${close}>`;
-  }).join("");
+  cardsEl.innerHTML = V.showcaseCards(WORK);
   const cards = $$(".sc-card", cardsEl);
   $("#sc-total").textContent = pad(n);
-  $("#sc-dots").innerHTML = WORK.map((p, i) => `<button role="tab" aria-label="${esc(p.title)}" data-i="${i}"></button>`).join("");
+  $("#sc-dots").innerHTML = V.showcaseDots(WORK);
   const dots = $$("#sc-dots button");
   const box = $(".sc-info");
   const info = {
@@ -323,71 +296,50 @@ fill("#other", OTHER.map((p) => `
 })();
 
 /* ---------- Sobre: stack ---------- */
-fill("#stack", STACK.map((g) => `
-  <div class="stack-group reveal">
-    <h3>${esc(g.group)}</h3>
-    <ul class="tools">${g.items.map(([name, key]) => {
-      const ic = ICONS[key] || { svg: "", color: "" };
-      return `<li class="tool" style="--c:${ic.color}">${ic.svg}<span>${esc(name)}</span></li>`;
-    }).join("")}</ul>
-  </div>`).join(""));
+if ($("#stack")) fill("#stack", V.stack(STACK, ICONS));
 
 /* ---------- Experiência / formação ---------- */
-const timeline = (list) => list.map((e) => `
-  <li class="reveal ${e.type === "open" ? "open" : ""}"><div class="row">
-    <span class="mono">${esc(e.period)}</span><span>${e.logo ? `<img class="t-logo" src="${esc(e.logo)}" alt="" width="28" height="28" loading="lazy" />` : ""}${esc(e.role)}</span><span>${esc(e.place)}</span>
-  </div></li>`).join("");
-fill("#experience", timeline(EXPERIENCE));
-fill("#education", timeline(EDUCATION));
+if ($("#experience")) fill("#experience", V.timeline(EXPERIENCE));
+if ($("#education")) fill("#education", V.timeline(EDUCATION));
 
 /* ---------- Certificados com abas ---------- */
-const certCount = (s) => CERTS.filter((c) => c.status === s).length;
-$$(".tab").forEach((t) => {
-  const n = certCount(t.dataset.tab);
-  if (n) t.insertAdjacentHTML("beforeend", `<sup>${n}</sup>`);
-});
-
-function renderCerts(tab) {
-  const list = CERTS.filter((c) => c.status === tab);
-  const rows = list.map((c, i) => `
-    <li><div class="row" style="animation-delay:${i * 60}ms">
-      <span>${esc(c.title)}</span>
-      <span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span>
-      <span class="mono">${c.url ? `<a href="${esc(c.url)}" ${ext}>Credencial ↗</a>` : tab === "progress" ? "Em curso" : "Concluído"}</span>
-    </div></li>`);
-  const slots = Math.max(tab === "soon" ? 3 : 0, 0);
-  for (let i = 0; i < slots; i++) {
-    rows.push(`<li class="empty"><div class="row" style="animation-delay:${i * 60}ms">
-      <span>Espaço reservado para um novo certificado</span><span>—</span><span class="mono">Em breve</span></div></li>`);
-  }
-  fill("#certs", rows.join(""));
+if ($("#certs")) {
+  const certCount = (st) => CERTS.filter((c) => c.status === st).length;
+  $$(".tab").forEach((t) => {
+    const n = certCount(t.dataset.tab);
+    if (n && !t.querySelector("sup")) t.insertAdjacentHTML("beforeend", `<sup>${n}</sup>`);
+  });
+  const renderCerts = (tab) => fill("#certs", V.certs(CERTS, tab));
+  $$(".tab").forEach((t) => t.addEventListener("click", () => {
+    $$(".tab").forEach((b) => { b.classList.toggle("active", b === t); b.setAttribute("aria-selected", b === t); });
+    renderCerts(t.dataset.tab);
+  }));
+  renderCerts("done");
 }
-$$(".tab").forEach((t) => t.addEventListener("click", () => {
-  $$(".tab").forEach((b) => { b.classList.toggle("active", b === t); b.setAttribute("aria-selected", b === t); });
-  renderCerts(t.dataset.tab);
-}));
-if ($("#certs")) renderCerts("done");
 
 /* ---------- Cursor com rótulo nas miniaturas ---------- */
+/* o laço de animação só roda enquanto o rótulo está andando (economiza bateria e CPU) */
 const cursor = $(".cursor");
-let cx = 0, cy = 0, tx = 0, ty = 0;
-addEventListener("pointermove", (e) => {
+let cx = 0, cy = 0, tx = 0, ty = 0, following = false;
+function follow() {
+  cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+  cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
+  if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) requestAnimationFrame(follow);
+  else following = false;
+}
+if (cursor) addEventListener("pointermove", (e) => {
   tx = e.clientX; ty = e.clientY;
   const t = e.target.closest?.("[data-cursor]");
   if (t && e.pointerType === "mouse") { cursor.textContent = t.dataset.cursor; cursor.classList.add("on"); }
   else cursor.classList.remove("on");
-});
-(function follow() {
-  cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
-  cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
-  requestAnimationFrame(follow);
-})();
+  if (!following) { following = true; requestAnimationFrame(follow); }
+}, { passive: true });
 
 /* ---------- Copiar e-mail ---------- */
 $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado ✓"; }
-  catch { b.textContent = "Selecione o e-mail"; }
-  setTimeout(() => (b.textContent = "Copiar"), 1800);
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = T.copied; }
+  catch { b.textContent = T.select; }
+  setTimeout(() => (b.textContent = T.copy), 1800);
 }));
 
 /* ---------- Relógio local (Marabá = America/Belem) ---------- */
@@ -482,7 +434,7 @@ fill("#year", new Date().getFullYear());
   if (!btns.length) return;
   const set = (on) => {
     document.documentElement.classList.toggle("bg-paused", on);
-    btns.forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? "Retomar animação do fundo" : "Pausar animação do fundo"; });
+    btns.forEach((b) => { b.setAttribute("aria-pressed", on); b.textContent = on ? T.resume : T.pause; });
   };
   let saved = false;
   try { saved = localStorage.getItem("bg-paused") === "1"; } catch (e) {}
@@ -521,8 +473,8 @@ fill("#year", new Date().getFullYear());
 (() => {
   const alt = $("#altimeter");
   if (!alt) return;
-  const stops = [["inicio", "Início"], ["trabalhos", "Trabalhos"], ["sobre", "Sobre"], ["experiencia", "Experiência"], ["certificados", "Certificados"], ["contato", "Contato"]]
-    .map(([id, name]) => ({ id, name, el: document.getElementById(id) })).filter((s) => s.el);
+  const stops = ["inicio", "trabalhos", "sobre", "experiencia", "certificados", "contato"]
+    .map((id, k) => ({ id, name: T.stops[k], el: document.getElementById(id) })).filter((s) => s.el);
   alt.innerHTML = `<span class="alt-line"></span><span class="alt-fill"></span><span class="alt-mark"></span>` +
     stops.map((s) => `<a class="alt-stop" href="#${s.id}"><span>${s.name}</span></a>`).join("") +
     `<span class="alt-depth">000%</span>`;
