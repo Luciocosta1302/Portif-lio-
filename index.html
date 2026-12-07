@@ -124,7 +124,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=9f806521" />
+  <link rel="stylesheet" href="style.css?v=fd417844" />
 </head>
 <body>
   <a class="skip" href="#inicio">Pular para o conteúdo</a>
@@ -137,7 +137,7 @@
 
   <header class="top">
     <div class="hud-bar mono" aria-hidden="true">
-      <span><i>LOCAL::</i><b class="js-clock">--:--</b> BRT</span>
+      <span><i>LOCAL::</i><b class="js-clock"></b> BRT</span>
       <span><i>STATUS::</i><b>ABERTO A ESTÁGIO</b></span>
       <span class="hide-sm"><i>BASE::</i><b>MARABÁ · PA</b></span>
       <span class="hide-sm"><i>FOCO::</i><b>WEB + IA</b></span>
@@ -160,9 +160,9 @@
   <nav class="altimeter mono" id="altimeter" aria-label="Seções da página"></nav>
 
   <div class="hud-foot mono" aria-hidden="true">
-    <span>GMT-3 MARABÁ <b class="js-clock">--:--</b></span>
-    <span><b id="cx">0000</b> X <b id="cy">0000</b> Y</span>
-    <span>PROFUNDIDADE <b id="depth">000</b>%</span>
+    <span>GMT-3 MARABÁ <b class="js-clock"></b></span>
+    <span><b id="cx"></b> X <b id="cy"></b> Y</span>
+    <span>PROFUNDIDADE <b id="depth"></b>%</span>
   </div>
 
   <main id="inicio">
@@ -349,7 +349,7 @@
       <div class="tabs mono" role="tablist" aria-label="Filtrar certificados">
         <button role="tab" class="tab active" aria-selected="true" aria-controls="certs" data-tab="done">Concluídos</button>
         <button role="tab" class="tab" aria-selected="false" aria-controls="certs" data-tab="progress">Em andamento</button>
-        <button role="tab" class="tab" aria-selected="false" aria-controls="certs" data-tab="soon">Em breve</button>
+        <button role="tab" class="tab" aria-selected="false" aria-controls="certs" data-tab="soon" hidden>Em breve</button>
       </div>
       <ul class="rows certs" id="certs" role="tabpanel" aria-live="polite"><!-- build:certs -->
     <li><div class="row" style="animation-delay:0ms">
@@ -410,11 +410,11 @@
     <a href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
-  <div class="cursor mono" aria-hidden="true">Ver projeto ↗</div>
+  <div class="cursor mono" aria-hidden="true"></div>
 
-  <script src="render.js?v=6a5dd17b"></script>
+  <script src="render.js?v=b8f85905"></script>
   <script src="icons.js?v=e2f40345"></script>
   <script src="data.js?v=3e4ada80"></script>
-  <script src="script.js?v=a072c138"></script>
+  <script src="script.js?v=3cc79fc4"></script>
 </body>
 </html>
