@@ -104,7 +104,7 @@
       <span>${esc(c.issuer)}${c.year ? " · " + esc(c.year) : ""}</span>
       <span class="mono">${c.url ? `<a href="${esc(c.url)}" ${ext}>${T.cred} ↗</a>` : tab === "progress" ? T.inProgress : T.done}</span>
     </div></li>`);
-      const slots = tab === "soon" ? 3 : 0;
+      const slots = 0; // sem linhas vazias: a aba só aparece quando tem certificado
       for (let i = 0; i < slots; i++) {
         rows.push(`<li class="empty"><div class="row" style="animation-delay:${i * 60}ms">
       <span>${T.slot}</span><span>—</span><span class="mono">${T.soon}</span></div></li>`);

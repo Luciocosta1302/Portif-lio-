@@ -208,7 +208,7 @@ function header(lang, base, { altHref, current }) {
   const nav = links.map(([href, name]) => `<a href="${href}" data-roll="${name}"${current === name ? ' aria-current="page"' : ""}>${name}</a>`).join("\n        ");
   return `<header class="top">
     <div class="hud-bar mono" aria-hidden="true">
-      <span><i>LOCAL::</i><b class="js-clock">--:--</b> BRT</span>
+      <span><i>LOCAL::</i><b class="js-clock"></b> BRT</span>
       <span><i>STATUS::</i><b>${t.status}</b></span>
       <span class="hide-sm"><i>BASE::</i><b>MARABÁ · PA</b></span>
       <span class="hide-sm"><i>FOCO::</i><b>WEB + IA</b></span>
@@ -225,9 +225,9 @@ function header(lang, base, { altHref, current }) {
   </header>
 
   <div class="hud-foot mono" aria-hidden="true">
-    <span>GMT-3 MARABÁ <b class="js-clock">--:--</b></span>
-    <span><b id="cx">0000</b> X <b id="cy">0000</b> Y</span>
-    <span>${t.depth} <b id="depth">000</b>%</span>
+    <span>GMT-3 MARABÁ <b class="js-clock"></b></span>
+    <span><b id="cx"></b> X <b id="cy"></b> Y</span>
+    <span>${t.depth} <b id="depth"></b>%</span>
   </div>`;
 }
 function footer(lang) {

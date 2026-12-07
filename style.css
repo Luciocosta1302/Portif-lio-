@@ -636,3 +636,8 @@ p { text-wrap: pretty; }
   .case-next { grid-template-columns: 1fr; }
   .case-next a:last-child { text-align: left; }
 }
+
+/* valores do HUD antes do script: só visuais, fora do texto da página */
+.js-clock:empty::before { content: "--:--"; }
+#cx:empty::before, #cy:empty::before { content: "0000"; }
+#depth:empty::before { content: "000"; }

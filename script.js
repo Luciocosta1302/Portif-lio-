@@ -308,6 +308,7 @@ if ($("#certs")) {
   $$(".tab").forEach((t) => {
     const n = certCount(t.dataset.tab);
     if (n && !t.querySelector("sup")) t.insertAdjacentHTML("beforeend", `<sup>${n}</sup>`);
+    t.hidden = !n;
   });
   const renderCerts = (tab) => fill("#certs", V.certs(CERTS, tab));
   $$(".tab").forEach((t) => t.addEventListener("click", () => {
